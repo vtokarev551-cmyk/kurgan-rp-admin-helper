@@ -145,6 +145,26 @@ def main():
         topic_meta.append(meta)
         all_rules.extend(rules)
 
+    seed_path = OUT.parent / "seed_penalties.json"
+    seed_rules = []
+    if seed_path.exists():
+        seed_payload = json.loads(seed_path.read_text(encoding="utf-8"))
+        seed_rules = seed_payload.get("rules", [])
+
+    fetched_penalties = [
+        rule for rule in all_rules
+        if rule.get("topic_id") == 207 and "|" in str(rule.get("text", ""))
+    ]
+    if len(fetched_penalties) < 15:
+        # Keep the verified seed set rather than replacing precise penalty pairs with fragments.
+        all_rules = [rule for rule in all_rules if rule.get("topic_id") != 207] + seed_rules
+
+    # Deduplicate while preserving the newest source record first.
+    deduped = {}
+    for rule in all_rules:
+        deduped[rule.get("id", json.dumps(rule, ensure_ascii=False))] = rule
+    all_rules = list(deduped.values())
+
     if not all_rules:
         raise RuntimeError("No rules were fetched; refusing to overwrite the existing index.")
 
