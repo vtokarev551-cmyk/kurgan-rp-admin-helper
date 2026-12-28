@@ -22,6 +22,7 @@ import android.view.inputmethod.InputMethodManager
 import android.widget.Button
 import android.widget.EditText
 import android.widget.LinearLayout
+import android.widget.ImageView
 import android.widget.ScrollView
 import android.widget.TextView
 import org.json.JSONObject
@@ -80,7 +81,8 @@ class OverlayService : Service() {
             background = GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT, intArrayOf(0xFF343B49.toInt(), 0xFF202630.toInt())).apply { cornerRadius = dp(14).toFloat(); setStroke(dp(1), 0xFF78602F.toInt()) }
             setPadding(dp(10), dp(7), dp(5), dp(7))
         }
-        header.addView(label("☰   KURGAN AI", 13f, gold).apply { typeface = Typeface.DEFAULT_BOLD; setOnTouchListener(DragTouchListener()) },
+        header.addView(ImageView(this).apply { setImageResource(R.drawable.ic_kurgan_emblem); scaleType = ImageView.ScaleType.FIT_CENTER; setOnTouchListener(DragTouchListener()) }, LinearLayout.LayoutParams(dp(34), dp(34)).apply { rightMargin = dp(8) })
+        header.addView(label("KURGAN AI  •  RP", 13f, gold).apply { typeface = Typeface.DEFAULT_BOLD; setOnTouchListener(DragTouchListener()) },
             LinearLayout.LayoutParams(0, dp(36), 1f))
         header.addView(Button(this).apply { text = "—"; setOnClickListener { toggleCollapsed() } }, LinearLayout.LayoutParams(dp(42), dp(38)))
         header.addView(Button(this).apply { text = "×"; setOnClickListener { stopSelf() } }, LinearLayout.LayoutParams(dp(42), dp(38)))
@@ -108,6 +110,18 @@ class OverlayService : Service() {
             imeOptions = android.view.inputmethod.EditorInfo.IME_ACTION_SEND
             background = GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, intArrayOf(0xFF252D39.toInt(), 0xFF1B222C.toInt())).apply { cornerRadius = dp(12).toFloat(); setStroke(dp(1), 0xFF4A5361.toInt()) }
             setPadding(dp(12), dp(8), dp(12), dp(8))
+        }
+        input.setOnEditorActionListener { _, actionId, event ->
+            val enterSend = event?.keyCode == android.view.KeyEvent.KEYCODE_ENTER && event.action == android.view.KeyEvent.ACTION_DOWN
+            if (actionId == android.view.inputmethod.EditorInfo.IME_ACTION_SEND || actionId == android.view.inputmethod.EditorInfo.IME_ACTION_DONE || enterSend) {
+                val q = input.text.toString().trim()
+                if (q.isNotEmpty()) {
+                    input.setText("")
+                    (getSystemService(INPUT_METHOD_SERVICE) as InputMethodManager).hideSoftInputFromWindow(input.windowToken, 0)
+                    ask(q)
+                }
+                true
+            } else false
         }
         composer.addView(input, LinearLayout.LayoutParams(0, dp(54), 1f))
         composer.addView(Button(this).apply {
