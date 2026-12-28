@@ -10,6 +10,10 @@ on:
   schedule:
     - cron: "17 */6 * * *"
 
+concurrency:
+  group: kurgan-ai-rules-sync
+  cancel-in-progress: false
+
 permissions:
   contents: write
 
@@ -28,4 +32,10 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add kurgan-ai/backend/data/rules.json
-          git diff --cached --quiet || (git commit -m "chore: sync official forum rules" && git push)
+          if git diff --cached --quiet; then
+            echo "Rule index is already current."
+            exit 0
+          fi
+          git commit -m "chore: sync official forum rules"
+          git pull --rebase origin main
+          git push
