@@ -29,7 +29,7 @@ async function ask(question) {
   $("status").textContent = "Ищу в базе правил…";
   const loading = addMessage("Проверяю доступные правила и источники…", "assistant");
   try {
-    const response = await fetch(apiBase.replace(/\/$/, "") + "/chat", {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({question})});
+    const response = await fetch(apiBase.replace(/\/$/, "") + "/chat", {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:question})});
     if (!response.ok) throw new Error("Сервер ответил: " + response.status);
     const data = await response.json();
     loading.innerHTML = renderAnswer(data);
