@@ -2,6 +2,11 @@ name: Sync Kurgan AI rules
 
 on:
   workflow_dispatch:
+  push:
+    branches: ["main"]
+    paths:
+      - "kurgan-ai/backend/**"
+      - ".github/workflows/sync-kurgan-rules.yml"
   schedule:
     - cron: "17 */6 * * *"
 
