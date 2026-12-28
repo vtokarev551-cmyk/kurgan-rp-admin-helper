@@ -220,7 +220,7 @@ class OverlayService : Service() {
                             resultCard.addView(label(item.optString("title", "Пункт правил"), 12f, gold).apply { typeface = Typeface.DEFAULT_BOLD })
                             resultCard.addView(TextView(this).apply { this.text = snippet; textSize = 12f; setTextColor(Color.WHITE); setPadding(0, dp(6), 0, dp(7)) })
                             resultCard.addView(Button(this).apply {
-                                text = "Открыть сообщение форума ↗"
+                                this.text = "Открыть сообщение форума ↗"
                                 setOnClickListener {
                                     val link = item.optString("url", "")
                                     if (link.startsWith("https://forum.kurgan-rp.ru/")) startActivity(Intent(Intent.ACTION_VIEW, android.net.Uri.parse(link)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
