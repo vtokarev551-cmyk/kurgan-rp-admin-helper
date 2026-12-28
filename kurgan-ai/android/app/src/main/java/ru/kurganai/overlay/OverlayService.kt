@@ -77,11 +77,10 @@ class OverlayService : Service() {
             background = rounded(Color.rgb(29, 33, 41), 12)
             setPadding(dp(10), dp(7), dp(5), dp(7))
         }
-        header.addView(label("KURGAN AI", 13f, gold).apply { typeface = Typeface.DEFAULT_BOLD },
+        header.addView(label("KURGAN AI", 13f, gold).apply { typeface = Typeface.DEFAULT_BOLD; setOnTouchListener(DragTouchListener()) },
             LinearLayout.LayoutParams(0, dp(36), 1f))
         header.addView(Button(this).apply { text = "—"; setOnClickListener { toggleCollapsed() } }, LinearLayout.LayoutParams(dp(42), dp(38)))
         header.addView(Button(this).apply { text = "×"; setOnClickListener { stopSelf() } }, LinearLayout.LayoutParams(dp(42), dp(38)))
-        header.setOnTouchListener(DragTouchListener())
         root.addView(header)
 
         val content = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; tag = "content" }
