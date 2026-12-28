@@ -32,9 +32,9 @@ def records_from_html(html: str, topic: dict) -> tuple[str, list[dict]]:
     for fallback_number, post in enumerate(posts, start=1):
         cooked = post.select_one(".cooked") or post
         post_number = post.get("data-post-number") or post.get("data-post-id") or fallback_number
-        chunks = [clean(node.get_text(" ", strip=True)) for node in cooked.select("p, li, h1, h2, h3")]
+        chunks = [clean(line) for node in cooked.select("p, li, h1, h2, h3") for line in node.get_text("\\n", strip=True).splitlines()]
         if not chunks:
-            chunks = [clean(cooked.get_text(" ", strip=True))]
+            chunks = [clean(line) for line in cooked.get_text("\\n", strip=True).splitlines()]
         for index, chunk in enumerate(chunks, start=1):
             if len(chunk) < 8 or not allowed_rule(chunk):
                 continue
@@ -66,7 +66,7 @@ def fetch_topic(topic: dict) -> tuple[dict, list[dict]]:
         records = []
         for post in payload["post_stream"]["posts"]:
             soup = BeautifulSoup(post.get("cooked", ""), "html.parser")
-            chunks = [clean(node.get_text(" ", strip=True)) for node in soup.select("p, li, h1, h2, h3")]
+            chunks = [clean(line) for node in soup.select("p, li, h1, h2, h3") for line in node.get_text("\\n", strip=True).splitlines()]
             for index, chunk in enumerate((x for x in chunks if len(x) >= 8), start=1):
                 number = post.get("post_number", 1)
                 records.append({
