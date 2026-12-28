@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111318"><meta name="description" content="Компактный помощник по правилам Kurgan RP">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="stylesheet" href="./style.css"><title>Kurgan AI</title>
+</head><body>
+<main class="shell">
+<header class="topbar"><div class="brand"><span class="mark">K</span><div><strong>KURGAN AI</strong><small>Помощник по правилам</small></div></div><div class="actions"><button id="settingsBtn" class="icon-btn" aria-label="Настройки">⚙</button><button id="minimizeBtn" class="icon-btn" aria-label="Свернуть">−</button></div></header>
+<section id="chat" class="chat" aria-live="polite"><div class="welcome"><div class="spark">✦</div><h1>Что нужно узнать?</h1><p>Спроси о наказаниях, правилах или регламентах Kurgan RP.</p><div class="suggestions"><button class="suggestion">Что дают за оскорбительный ник?</button><button class="suggestion">Что считается DM?</button><button class="suggestion">Где посмотреть правила организаций?</button></div></div></section>
+<form id="askForm" class="composer"><input id="question" autocomplete="off" placeholder="Напиши вопрос..." aria-label="Твой вопрос"><button class="send" type="submit" aria-label="Отправить">➤</button></form>
+<footer><span id="status">Ожидаю вопрос</span><span>Ответы со ссылками на источники</span></footer>
+</main>
+<dialog id="settings"><form method="dialog" class="settings-form"><h2>Настройки</h2><label for="apiUrl">Адрес сервера Kurgan AI</label><input id="apiUrl" placeholder="http://127.0.0.1:8000"><p>Сервер должен быть доступен с этого устройства. На телефоне localhost означает сам телефон, а не компьютер.</p><div class="dialog-actions"><button value="cancel" class="secondary">Отмена</button><button id="saveSettings" value="default" class="primary">Сохранить</button></div></form></dialog>
+<script src="./app.js"></script></body></html>
