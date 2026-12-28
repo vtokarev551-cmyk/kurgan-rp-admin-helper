@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101114">
+  <title>Kurgan AI</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">K</div><div><b>KURGAN AI</b><small>RULES INTELLIGENCE</small></div></div>
+      <div class="nav-label">РАБОЧЕЕ ПРОСТРАНСТВО</div>
+      <button class="nav active" data-tab="chat">✧ <span>ИИ-помощник</span></button>
+      <button class="nav" data-tab="search">⌕ <span>Поиск правил</span></button>
+      <button class="nav" data-tab="evidence">▧ <span>Анализ материалов</span></button>
+      <div class="sidebar-bottom"><span class="dot"></span> Источник правил <b>Discourse</b><small>Прототип · v0.1</small></div>
+    </aside>
+    <main>
+      <header><div class="mobile-brand">KURGAN AI</div><div class="status"><span class="dot"></span> Справочная система <span class="divider">/</span> <span id="sync-status">Индекс ещё не синхронизирован</span></div><a class="source-link" href="https://forum.kurgan-rp.ru/t/207/1" target="_blank" rel="noreferrer">Официальный форум ↗</a></header>
+      <section class="hero">
+        <div class="eyebrow">KURGAN ROLEPLAY · KNOWLEDGE ASSISTANT</div>
+        <h1 id="page-title">Чем могу помочь?</h1>
+        <p id="page-subtitle">Задай вопрос по правилам проекта. Ответы сопровождаются ссылками на первоисточники.</p>
+      </section>
+      <section id="chat-panel" class="panel">
+        <div class="suggestions">
+          <button data-prompt="Найди правила, относящиеся к моей ситуации">⌕ Найти подходящие правила</button>
+          <button data-prompt="Какие источники используются и когда они обновлялись?">◷ Проверить актуальность</button>
+          <button data-prompt="Объясни, как правильно проверять доказательства">▧ Проверка доказательств</button>
+        </div>
+        <div id="chat-log" class="chat-log"><div class="welcome"><div class="spark">✧</div><b>Задай вопрос по правилам Kurgan RP</b><span>Я буду искать совпадения в подключённой базе и показывать ссылки. Если данных недостаточно, прямо сообщу об этом.</span></div></div>
+        <form id="chat-form" class="composer"><textarea id="chat-input" rows="2" placeholder="Напиши вопрос по правилам..." required></textarea><button type="submit" aria-label="Отправить">↑</button></form>
+        <div class="fineprint">ИИ может ошибаться. Проверяй актуальную редакцию официального правила перед выводами.</div>
+      </section>
+      <section id="search-panel" class="panel hidden">
+        <div class="searchbar"><input id="search-input" placeholder="Например: регламент наказаний, правила проекта..."><button id="search-button">Найти</button></div>
+        <div id="search-results" class="results empty">Введи запрос, чтобы найти совпадения в локальном индексе.</div>
+      </section>
+      <section id="evidence-panel" class="panel hidden">
+        <div class="notice">Загружаемые материалы в этом прототипе не отправляются на сервер. Пока можно вставить описание эпизода или текстовую расшифровку. Не добавляй личные данные.</div>
+        <textarea id="evidence-input" class="evidence-input" rows="7" placeholder="Опиши ситуацию нейтрально: что произошло, в каком порядке, какие материалы это подтверждают..."></textarea>
+        <button id="evidence-button" class="primary">Сопоставить с правилами</button>
+        <div id="evidence-results" class="results"></div>
+      </section>
+      <footer><span>KURGAN AI · PREVIEW</span><span>Не является официальным решением администрации</span></footer>
+    </main>
+  </div>
+  <script src="./app.js"></script>
+</body>
+</html>
