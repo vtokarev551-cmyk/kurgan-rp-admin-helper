@@ -37,6 +37,7 @@ class OverlayService : Service() {
     private val gold = Color.rgb(217, 164, 65)
     private val rulesUrl = "https://raw.githubusercontent.com/vtokarev551-cmyk/kurgan-rp-admin-helper/main/kurgan-ai/backend/data/rules.json"
     private val stopWords = setOf("что","это","как","для","при","или","если","так","там","тут","дают","будет","можно","нужно","какое","какая","какой","какие","за","по","на","в","и","а","но","не","из","к","с","от")
+    private val restrictedQuery = Regex("drugs|наркотик|алкогол|стрельб|оруж|тайзер|пистолет|взрывчат|нож|казино|ставк|рулетк|\\\\bgun\\\\b", RegexOption.IGNORE_CASE)
     private val bg = Color.rgb(21, 24, 30)
     private lateinit var messages: LinearLayout
     private lateinit var resultScroll: ScrollView
@@ -142,6 +143,13 @@ class OverlayService : Service() {
     }
 
     private fun ask(question: String) {
+        if (restrictedQuery.containsMatchIn(question)) {
+            messages.addView(label("По этой теме поиск не выполняется. Я могу помочь с другими общими правилами сервера.", 12f, Color.rgb(255, 190, 180)).apply {
+                background = rounded(Color.rgb(48, 34, 34), 10); setPadding(dp(9), dp(9), dp(9), dp(9))
+            })
+            resultScroll.post { resultScroll.fullScroll(View.FOCUS_DOWN) }
+            return
+        }
         messages.addView(label("Ты: $question", 13f, gold).apply { setPadding(dp(5), dp(7), dp(5), dp(7)) })
         val loading = label("Обновляю индекс и ищу совпадения…", 12f, Color.LTGRAY).apply { setPadding(dp(5), dp(5), dp(5), dp(8)) }
         messages.addView(loading)
