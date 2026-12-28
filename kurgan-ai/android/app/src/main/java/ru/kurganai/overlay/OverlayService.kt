@@ -70,20 +70,21 @@ class OverlayService : Service() {
         if (panel != null) return
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            background = rounded(bg, 17)
+            background = GradientDrawable(GradientDrawable.Orientation.TL_BR, intArrayOf(Color.rgb(34, 39, 49), Color.rgb(13, 16, 22))).apply { cornerRadius = dp(20).toFloat(); setStroke(dp(1), 0xFF66502B.toInt()) }
             setPadding(dp(10), dp(9), dp(10), dp(9))
             elevation = dp(12).toFloat()
         }
         val header = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
-            background = rounded(Color.rgb(29, 33, 41), 12)
+            background = GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT, intArrayOf(0xFF343B49.toInt(), 0xFF202630.toInt())).apply { cornerRadius = dp(14).toFloat(); setStroke(dp(1), 0xFF78602F.toInt()) }
             setPadding(dp(10), dp(7), dp(5), dp(7))
         }
-        header.addView(label("KURGAN AI", 13f, gold).apply { typeface = Typeface.DEFAULT_BOLD; setOnTouchListener(DragTouchListener()) },
+        header.addView(label("☰   KURGAN AI", 13f, gold).apply { typeface = Typeface.DEFAULT_BOLD; setOnTouchListener(DragTouchListener()) },
             LinearLayout.LayoutParams(0, dp(36), 1f))
         header.addView(Button(this).apply { text = "—"; setOnClickListener { toggleCollapsed() } }, LinearLayout.LayoutParams(dp(42), dp(38)))
         header.addView(Button(this).apply { text = "×"; setOnClickListener { stopSelf() } }, LinearLayout.LayoutParams(dp(42), dp(38)))
+        header.setOnTouchListener(DragTouchListener())
         root.addView(header)
 
         val content = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; tag = "content" }
@@ -93,18 +94,22 @@ class OverlayService : Service() {
         }
         messages.addView(label("Спроси о наказании или правиле Kurgan RP.", 13f, Color.LTGRAY).apply { setPadding(dp(5), dp(12), dp(5), dp(12)) })
         resultScroll = ScrollView(this).apply { isFillViewport = true; addView(messages) }
-        content.addView(resultScroll, LinearLayout.LayoutParams(-1, dp(280)))
+        content.addView(resultScroll, LinearLayout.LayoutParams(-1, dp(300)))
         val composer = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
         val input = EditText(this).apply {
             hint = "Что за нарушение?"
-            textSize = 13f
+            textSize = 14f
             setTextColor(Color.WHITE)
-            setHintTextColor(Color.LTGRAY)
-            setSingleLine(true)
-            background = rounded(Color.rgb(35, 40, 49), 10)
-            setPadding(dp(10), dp(3), dp(10), dp(3))
+            setHintTextColor(0xFF9CA6B5.toInt())
+            setSingleLine(false)
+            minLines = 1
+            maxLines = 3
+            inputType = android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_FLAG_MULTI_LINE or android.text.InputType.TYPE_TEXT_FLAG_CAP_SENTENCES
+            imeOptions = android.view.inputmethod.EditorInfo.IME_ACTION_SEND
+            background = GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, intArrayOf(0xFF252D39.toInt(), 0xFF1B222C.toInt())).apply { cornerRadius = dp(12).toFloat(); setStroke(dp(1), 0xFF4A5361.toInt()) }
+            setPadding(dp(12), dp(8), dp(12), dp(8))
         }
-        composer.addView(input, LinearLayout.LayoutParams(0, dp(48), 1f))
+        composer.addView(input, LinearLayout.LayoutParams(0, dp(54), 1f))
         composer.addView(Button(this).apply {
             text = "➤"
             setOnClickListener {
@@ -115,7 +120,7 @@ class OverlayService : Service() {
                     ask(q)
                 }
             }
-        }, LinearLayout.LayoutParams(dp(54), dp(48)))
+        }, LinearLayout.LayoutParams(dp(56), dp(54)))
         content.addView(composer)
         root.addView(content)
         panel = root
@@ -132,13 +137,23 @@ class OverlayService : Service() {
         }
         root.tag = params
         wm.addView(root, params)
+        root.alpha = 0f
+        root.scaleX = 0.96f
+        root.scaleY = 0.96f
+        root.animate().alpha(1f).scaleX(1f).scaleY(1f).setDuration(220).start()
     }
 
     private fun toggleCollapsed() {
         val root = panel ?: return
         val content = root.findViewWithTag<View>("content") ?: return
         collapsed = !collapsed
-        content.visibility = if (collapsed) View.GONE else View.VISIBLE
+        if (collapsed) {
+            content.animate().alpha(0f).setDuration(120).withEndAction { content.visibility = View.GONE }.start()
+        } else {
+            content.alpha = 0f
+            content.visibility = View.VISIBLE
+            content.animate().alpha(1f).setDuration(180).start()
+        }
         wm.updateViewLayout(root, root.tag as WindowManager.LayoutParams)
     }
 
@@ -267,8 +282,10 @@ class OverlayService : Service() {
             when (event.action) {
                 MotionEvent.ACTION_DOWN -> { startX = params.x; startY = params.y; touchX = event.rawX; touchY = event.rawY; return true }
                 MotionEvent.ACTION_MOVE -> {
-                    params.x = startX - (event.rawX - touchX).toInt()
-                    params.y = startY + (event.rawY - touchY).toInt()
+                    val maxX = maxOf(0, resources.displayMetrics.widthPixels - root.width)
+                    val maxY = maxOf(0, resources.displayMetrics.heightPixels - root.height)
+                    params.x = (startX - (event.rawX - touchX).toInt()).coerceIn(0, maxX)
+                    params.y = (startY + (event.rawY - touchY).toInt()).coerceIn(0, maxY)
                     wm.updateViewLayout(root, params)
                     return true
                 }
@@ -278,6 +295,7 @@ class OverlayService : Service() {
     }
 
     override fun onDestroy() {
+        panel?.animate()?.alpha(0f)?.setDuration(120)?.start()
         panel?.let { try { wm.removeView(it) } catch (_: Exception) {} }
         panel = null
         worker.shutdownNow()
