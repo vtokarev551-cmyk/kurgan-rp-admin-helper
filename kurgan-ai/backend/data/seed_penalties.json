@@ -1,0 +1,249 @@
+{
+  "source": "https://forum.kurgan-rp.ru/t/207/1",
+  "seeded_from": "official public forum topic",
+  "rules": [
+    {
+      "id": "seed-207-1",
+      "topic_id": 207,
+      "title": "Регламент наказаний",
+      "category": "Блокировка репорта",
+      "text": "Оффтоп в репорт | Блокировка репорта на 10 минут.",
+      "post_number": 1,
+      "url": "https://forum.kurgan-rp.ru/t/207/1"
+    },
+    {
+      "id": "seed-207-2",
+      "topic_id": 207,
+      "title": "Регламент наказаний",
+      "category": "Блокировка репорта",
+      "text": "Упоминание родных в репорт | Блокировка репорта на 60 минут.",
+      "post_number": 1,
+      "url": "https://forum.kurgan-rp.ru/t/207/1"
+    },
+    {
+      "id": "seed-207-3",
+      "topic_id": 207,
+      "title": "Регламент наказаний",
+      "category": "Блокировка репорта",
+      "text": "Мат в репорт | Блокировка репорта на 5 минут.",
+      "post_number": 1,
+      "url": "https://forum.kurgan-rp.ru/t/207/1"
+    },
+    {
+      "id": "seed-207-4",
+      "topic_id": 207,
+      "title": "Регламент наказаний",
+      "category": "Mute",
+      "text": "NonRP /edit | Предупреждение; если продолжает редактировать — warn.",
+      "post_number": 1,
+      "url": "https://forum.kurgan-rp.ru/t/207/1"
+    },
+    {
+      "id": "seed-207-5",
+      "topic_id": 207,
+      "title": "Регламент наказаний",
+      "category": "Mute",
+      "text": "Призыв к нарушению правил проекта | Блокировка чата на 20 минут.",
+      "post_number": 1,
+      "url": "https://forum.kurgan-rp.ru/t/207/1"
+    },
+    {
+      "id": "seed-207-6",
+      "topic_id": 207,
+      "title": "Регламент наказаний",
+      "category": "Mute",
+      "text": "Бред в /me /do /try | Блокировка чата на 15 минут.",
+      "post_number": 1,
+      "url": "https://forum.kurgan-rp.ru/t/207/1"
+    },
+    {
+      "id": "seed-207-7",
+      "topic_id": 207,
+      "title": "Регламент наказаний",
+      "category": "Mute",
+      "text": "Оскорбление или мат | Блокировка чата на 10–30 минут в зависимости от тяжести.",
+      "post_number": 1,
+      "url": "https://forum.kurgan-rp.ru/t/207/1"
+    },
+    {
+      "id": "seed-207-8",
+      "topic_id": 207,
+      "title": "Регламент наказаний",
+      "category": "Mute",
+      "text": "Флуд или спам | Блокировка чата на 15 минут.",
+      "post_number": 1,
+      "url": "https://forum.kurgan-rp.ru/t/207/1"
+    },
+    {
+      "id": "seed-207-9",
+      "topic_id": 207,
+      "title": "Регламент наказаний",
+      "category": "Mute",
+      "text": "MG | Блокировка чата на 10 минут.",
+      "post_number": 1,
+      "url": "https://forum.kurgan-rp.ru/t/207/1"
+    },
+    {
+      "id": "seed-207-10",
+      "topic_id": 207,
+      "title": "Регламент наказаний",
+      "category": "Mute",
+      "text": "Бред в голосовой чат или музыка | Блокировка голосового чата на 15 минут.",
+      "post_number": 1,
+      "url": "https://forum.kurgan-rp.ru/t/207/1"
+    },
+    {
+      "id": "seed-207-11",
+      "topic_id": 207,
+      "title": "Регламент наказаний",
+      "category": "Mute",
+      "text": "Продажа или покупка в игровых чатах /rn, /r, /tr, /f, /fn | Блокировка чата на 20 минут.",
+      "post_number": 1,
+      "url": "https://forum.kurgan-rp.ru/t/207/1"
+    },
+    {
+      "id": "seed-207-12",
+      "topic_id": 207,
+      "title": "Регламент наказаний",
+      "category": "Mute",
+      "text": "Caps в любой чат от 3 символов | Блокировка чата на 15 минут.",
+      "post_number": 1,
+      "url": "https://forum.kurgan-rp.ru/t/207/1"
+    },
+    {
+      "id": "seed-207-13",
+      "topic_id": 207,
+      "title": "Регламент наказаний",
+      "category": "Mute",
+      "text": "Провокация игроков на конфликты | Блокировка чата на 30 минут.",
+      "post_number": 1,
+      "url": "https://forum.kurgan-rp.ru/t/207/1"
+    },
+    {
+      "id": "seed-207-14",
+      "topic_id": 207,
+      "title": "Регламент наказаний",
+      "category": "Mute",
+      "text": "Конфликты любого характера | Блокировка чата на 40 минут.",
+      "post_number": 1,
+      "url": "https://forum.kurgan-rp.ru/t/207/1"
+    },
+    {
+      "id": "seed-207-15",
+      "topic_id": 207,
+      "title": "Регламент наказаний",
+      "category": "Mute",
+      "text": "Транслит в IC чат | Предупреждение; при продолжении блокировка чата на 10 минут.",
+      "post_number": 1,
+      "url": "https://forum.kurgan-rp.ru/t/207/1"
+    },
+    {
+      "id": "seed-207-16",
+      "topic_id": 207,
+      "title": "Регламент наказаний",
+      "category": "Mute",
+      "text": "Использование рекламного чата не по назначению | Блокировка чата на 10 минут.",
+      "post_number": 1,
+      "url": "https://forum.kurgan-rp.ru/t/207/1"
+    },
+    {
+      "id": "seed-207-17",
+      "topic_id": 207,
+      "title": "Регламент наказаний",
+      "category": "Mute",
+      "text": "Оскорбление администрации в личные сообщения в игре или лично | Блокировка чата на 20–40 минут в зависимости от тяжести.",
+      "post_number": 1,
+      "url": "https://forum.kurgan-rp.ru/t/207/1"
+    },
+    {
+      "id": "seed-207-18",
+      "topic_id": 207,
+      "title": "Регламент наказаний",
+      "category": "Mute",
+      "text": "Неуважительное обращение, неадекватное поведение или угрозы администрации | Mute на 30 минут.",
+      "post_number": 1,
+      "url": "https://forum.kurgan-rp.ru/t/207/1"
+    },
+    {
+      "id": "seed-207-19",
+      "topic_id": 207,
+      "title": "Регламент наказаний",
+      "category": "Форумный регламент",
+      "text": "Никнейм с оскорбительным характером | Блокировка форумного аккаунта навсегда.",
+      "post_number": 1,
+      "url": "https://forum.kurgan-rp.ru/t/207/1"
+    },
+    {
+      "id": "seed-207-20",
+      "topic_id": 207,
+      "title": "Регламент наказаний",
+      "category": "Форумный регламент",
+      "text": "Оскорбление родных на форуме | Блокировка на месяц.",
+      "post_number": 1,
+      "url": "https://forum.kurgan-rp.ru/t/207/1"
+    },
+    {
+      "id": "seed-207-21",
+      "topic_id": 207,
+      "title": "Регламент наказаний",
+      "category": "Форумный регламент",
+      "text": "Неадекватное поведение на форуме: мат или оскорбление игроков | Неделя; далее месяц.",
+      "post_number": 1,
+      "url": "https://forum.kurgan-rp.ru/t/207/1"
+    },
+    {
+      "id": "seed-207-22",
+      "topic_id": 207,
+      "title": "Регламент наказаний",
+      "category": "Форумный регламент",
+      "text": "Оскорбление национальности на форуме | Блокировка на 14 дней.",
+      "post_number": 1,
+      "url": "https://forum.kurgan-rp.ru/t/207/1"
+    },
+    {
+      "id": "seed-207-23",
+      "topic_id": 207,
+      "title": "Регламент наказаний",
+      "category": "Форумный регламент",
+      "text": "Создание дублированных жалоб | Предупреждение или блокировка форумного аккаунта на 1 день.",
+      "post_number": 1,
+      "url": "https://forum.kurgan-rp.ru/t/207/1"
+    },
+    {
+      "id": "seed-207-24",
+      "topic_id": 207,
+      "title": "Регламент наказаний",
+      "category": "Форумный регламент",
+      "text": "Непонятные ссылки на форуме | Блокировка навсегда.",
+      "post_number": 1,
+      "url": "https://forum.kurgan-rp.ru/t/207/1"
+    },
+    {
+      "id": "seed-207-25",
+      "topic_id": 207,
+      "title": "Регламент наказаний",
+      "category": "Форумный регламент",
+      "text": "Реклама на форуме | Блокировка навсегда.",
+      "post_number": 1,
+      "url": "https://forum.kurgan-rp.ru/t/207/1"
+    },
+    {
+      "id": "seed-207-26",
+      "topic_id": 207,
+      "title": "Регламент наказаний",
+      "category": "Форумный регламент",
+      "text": "Выдача себя за администратора на форуме | Блокировка на месяц.",
+      "post_number": 1,
+      "url": "https://forum.kurgan-rp.ru/t/207/1"
+    },
+    {
+      "id": "seed-207-27",
+      "topic_id": 207,
+      "title": "Регламент наказаний",
+      "category": "Форумный регламент",
+      "text": "Оффтоп в разделах тем, жалоб или обращений | Блокировка на день.",
+      "post_number": 1,
+      "url": "https://forum.kurgan-rp.ru/t/207/1"
+    }
+  ]
+}
