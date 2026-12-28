@@ -34,7 +34,7 @@ def clean(text: str) -> str:
 
 def allowed_rule(text: str) -> bool:
     # Keep the teen-facing index limited to general, non-restricted rule topics.
-    blocked = r"drugs|наркотик|алкогол|стрельб|оруж|тайзер|пистолет|взрывчат|нож|казино|ставк|рулетк|gun"
+    blocked = r"drugs|наркотик|алкогол|стрельб|стрелять|оруж|тайзер|пистолет|взрывчат|нож|казино|ставк|рулетк|gun|убивать|убийств|напад|shoot|kill|\\bdm\\b|\\bdb\\b"
     return not re.search(blocked, text, flags=re.IGNORECASE)
 
 
