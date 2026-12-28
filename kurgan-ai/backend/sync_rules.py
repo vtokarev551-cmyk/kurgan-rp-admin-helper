@@ -67,7 +67,7 @@ def fetch_topic(topic: dict) -> tuple[dict, list[dict]]:
         for post in payload["post_stream"]["posts"]:
             soup = BeautifulSoup(post.get("cooked", ""), "html.parser")
             chunks = [clean(line) for node in soup.select("p, li, h1, h2, h3") for line in node.get_text("\\n", strip=True).splitlines()]
-            for index, chunk in enumerate((x for x in chunks if len(x) >= 8), start=1):
+            for index, chunk in enumerate((x for x in chunks if len(x) >= 8 and allowed_rule(x)), start=1):
                 number = post.get("post_number", 1)
                 records.append({
                     "id": f"{topic['id']}-{number}-{index}",
