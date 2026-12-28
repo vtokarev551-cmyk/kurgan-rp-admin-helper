@@ -6,51 +6,102 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import requests
+from bs4 import BeautifulSoup
 
 TOPICS = [
     {"id": 207, "title": "Регламент наказаний", "url": "https://forum.kurgan-rp.ru/t/207/1"},
     {"id": 208, "title": "Общие правила проекта", "url": "https://forum.kurgan-rp.ru/t/208/1"},
 ]
 OUT = Path(__file__).resolve().parent / "data" / "rules.json"
-HEADERS = {"User-Agent": "KurganAI-RuleIndexer/0.1 (public forum rules)"}
+HEADERS = {
+    "User-Agent": "Mozilla/5.0 (compatible; KurganAI-RuleIndexer/0.2; public forum rules)",
+    "Accept": "application/json, text/html;q=0.9, */*;q=0.8",
+}
 
 
 def clean(text: str) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
 
+def records_from_html(html: str, topic: dict) -> tuple[str, list[dict]]:
+    soup = BeautifulSoup(html, "html.parser")
+    title_node = soup.select_one("h1")
+    title = clean(title_node.get_text(" ", strip=True)) if title_node else topic["title"]
+    records = []
+    posts = soup.select("article[data-post-id], .topic-post article, article")
+    for fallback_number, post in enumerate(posts, start=1):
+        cooked = post.select_one(".cooked") or post
+        post_number = post.get("data-post-number") or post.get("data-post-id") or fallback_number
+        chunks = [clean(node.get_text(" ", strip=True)) for node in cooked.select("p, li, h1, h2, h3")]
+        if not chunks:
+            chunks = [clean(cooked.get_text(" ", strip=True))]
+        for index, chunk in enumerate(chunks, start=1):
+            if len(chunk) < 8:
+                continue
+            records.append({
+                "id": f"{topic['id']}-{post_number}-{index}",
+                "topic_id": topic["id"],
+                "title": title,
+                "category": "Правила проекта",
+                "text": chunk,
+                "post_number": str(post_number),
+                "url": f"https://forum.kurgan-rp.ru/t/{topic['id']}/{post_number}",
+            })
+    return title, records
+
+
+def fetch_topic(topic: dict) -> tuple[dict, list[dict]]:
+    session = requests.Session()
+    response = session.get(f"https://forum.kurgan-rp.ru/t/{topic['id']}.json", headers=HEADERS, timeout=30)
+    response.raise_for_status()
+    payload = None
+    try:
+        if response.text.strip():
+            payload = response.json()
+    except requests.exceptions.JSONDecodeError:
+        payload = None
+
+    if isinstance(payload, dict) and payload.get("post_stream", {}).get("posts"):
+        title = payload.get("title") or topic["title"]
+        records = []
+        for post in payload["post_stream"]["posts"]:
+            soup = BeautifulSoup(post.get("cooked", ""), "html.parser")
+            chunks = [clean(node.get_text(" ", strip=True)) for node in soup.select("p, li, h1, h2, h3")]
+            for index, chunk in enumerate((x for x in chunks if len(x) >= 8), start=1):
+                number = post.get("post_number", 1)
+                records.append({
+                    "id": f"{topic['id']}-{number}-{index}",
+                    "topic_id": topic["id"],
+                    "title": title,
+                    "category": "Правила проекта",
+                    "text": chunk,
+                    "post_number": number,
+                    "url": f"https://forum.kurgan-rp.ru/t/{topic['id']}/{number}",
+                })
+        return {"id": topic["id"], "title": title, "url": topic["url"]}, records
+
+    # Some forum configurations disable the public JSON endpoint; try the regular public topic page.
+    html_response = session.get(topic["url"], headers=HEADERS, timeout=30)
+    html_response.raise_for_status()
+    title, records = records_from_html(html_response.text, topic)
+    if not records:
+        raise RuntimeError(
+            f"Forum topic {topic['id']} returned no readable posts (JSON and HTML fallback). "
+            "Existing rule index was left unchanged."
+        )
+    return {"id": topic["id"], "title": title, "url": topic["url"]}, records
+
+
 def main():
     all_rules = []
     topic_meta = []
     for topic in TOPICS:
-        api_url = f"https://forum.kurgan-rp.ru/t/{topic['id']}.json"
-        response = requests.get(api_url, headers=HEADERS, timeout=25)
-        response.raise_for_status()
-        payload = response.json()
-        posts = payload.get("post_stream", {}).get("posts", [])
-        topic_meta.append({
-            "id": topic["id"],
-            "title": payload.get("title") or topic["title"],
-            "url": topic["url"],
-        })
-        for post in posts:
-            cooked = post.get("cooked", "")
-            # Keep each meaningful paragraph/list item as a separately citable record.
-            from bs4 import BeautifulSoup
-            soup = BeautifulSoup(cooked, "html.parser")
-            chunks = [clean(node.get_text(" ", strip=True))
-                      for node in soup.select("p, li, h1, h2, h3")]
-            chunks = [chunk for chunk in chunks if len(chunk) >= 8]
-            for index, chunk in enumerate(chunks, start=1):
-                all_rules.append({
-                    "id": f"{topic['id']}-{post.get('post_number', 1)}-{index}",
-                    "topic_id": topic["id"],
-                    "title": topic_meta[-1]["title"],
-                    "category": "Правила проекта",
-                    "text": chunk,
-                    "post_number": post.get("post_number"),
-                    "url": f"https://forum.kurgan-rp.ru/t/{topic['id']}/{post.get('post_number', 1)}",
-                })
+        meta, rules = fetch_topic(topic)
+        topic_meta.append(meta)
+        all_rules.extend(rules)
+
+    if not all_rules:
+        raise RuntimeError("No rules were fetched; refusing to overwrite the existing index.")
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps({
