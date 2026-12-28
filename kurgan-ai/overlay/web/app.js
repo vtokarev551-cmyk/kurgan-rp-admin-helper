@@ -1,4 +1,4 @@
-const API_DEFAULT = "http://127.0.0.1:8000";
+const API_DEFAULT = "https://kurgan-ai-api.onrender.com";
 const $ = id => document.getElementById(id);
 const chat = $("chat");
 let apiBase = localStorage.getItem("kurgan-api") || API_DEFAULT;
