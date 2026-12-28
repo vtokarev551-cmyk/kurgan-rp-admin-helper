@@ -62,7 +62,7 @@ class MainActivity : Activity() {
             elevation = dp(10).toFloat()
         }
         val emblem = ImageView(this).apply {
-            setImageResource(R.drawable.ic_kurgan_emblem)
+            setImageResource(resources.getIdentifier("ic_kurgan_emblem", "drawable", packageName))
             scaleType = ImageView.ScaleType.FIT_CENTER
         }
         hero.addView(emblem, LinearLayout.LayoutParams(dp(112), dp(112)))
