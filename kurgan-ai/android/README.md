@@ -1,26 +1,26 @@
 # Kurgan AI for Android
 
-Native Android overlay source for phones and tablets (Android 8.0+).
+Native Android floating overlay for phones and tablets (Android 8.0+).
 
 ## Features
 - Separate movable floating panel using Android TYPE_APPLICATION_OVERLAY.
-- Text input and search through the Kurgan AI FastAPI /chat endpoint.
-- Displays matched forum excerpts, highlights matched words and opens the source message.
+- Searches the public rules index hosted in this GitHub repository; no separate API address is required.
+- Displays matched forum excerpts, highlights matching terms and opens the source message.
 - Collapse and close controls. Closing stops the overlay service.
-- Ongoing notification indicates the user-started overlay service is active.
+- Ongoing notification indicates that the user-started overlay service is active.
+- Caches the latest downloaded index for temporary offline access.
 
 ## Build
-Open this folder in Android Studio with Android Gradle Plugin 8.7.3 support, allow Gradle sync, then choose Build > Build APK(s). The debug APK is generated under app/build/outputs/apk/debug/.
+Open this folder in Android Studio with Android Gradle Plugin 8.7.3 support, allow Gradle sync, then choose Build > Build APK(s). The debug APK is generated under app/build/outputs/apk/debug/. GitHub Actions also builds a debug APK on Android source changes and stores it as a workflow artifact.
 
 ## First run
 1. Install the APK on an Android phone or tablet.
-2. Open Kurgan AI and enter the HTTPS address of the deployed FastAPI backend.
-3. Save the address.
-4. Grant Android's Display over other apps permission.
-5. Tap Open floating window; the panel can then be moved over another app/game.
-6. Tap the dash to collapse, or X to close.
+2. Open Kurgan AI.
+3. Grant Android's Display over other apps permission.
+4. Tap Open floating window; move it using the title area.
+5. Ask a question. Tap a result's forum link to open its original message.
 
-The app does not read or modify the game, its memory, files, network traffic, or process. It only displays its own overlay and makes HTTPS requests to the configured backend.
+The app does not read or modify the game, its memory, files, network traffic, or process. It displays its own overlay and downloads a public JSON rules index over HTTPS.
 
 ## Status
-This is source code, not a built or device-tested APK. The backend must be deployed and its rules index populated first. The overlay needs the user to grant Android system permission explicitly. Some games may restrict overlays or keyboard focus; Android vendor battery settings can also stop background services.
+Source code is committed. A device-tested APK and the current GitHub Actions build artifact are still pending verification. The rules index is seeded from the official public penalty-regulation topic; the scheduled sync workflow attempts to refresh it from the public forum every six hours. Some games or Android vendor builds may restrict overlays or keyboard focus.
