@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: kurgan-ai-api
+    runtime: python
+    plan: free
+    rootDir: kurgan-ai/backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    autoDeploy: true
+  - type: web
+    name: kurgan-ai-overlay
+    runtime: static
+    plan: free
+    rootDir: kurgan-ai/overlay/web
+    buildCommand: echo "Publishing Kurgan AI PWA"
+    staticPublishPath: .
+    autoDeploy: true
