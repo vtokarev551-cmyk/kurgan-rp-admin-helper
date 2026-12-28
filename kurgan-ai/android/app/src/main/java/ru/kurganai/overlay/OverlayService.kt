@@ -81,7 +81,7 @@ class OverlayService : Service() {
             background = GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT, intArrayOf(0xFF343B49.toInt(), 0xFF202630.toInt())).apply { cornerRadius = dp(14).toFloat(); setStroke(dp(1), 0xFF78602F.toInt()) }
             setPadding(dp(10), dp(7), dp(5), dp(7))
         }
-        header.addView(ImageView(this).apply { setImageResource(R.drawable.ic_kurgan_emblem); scaleType = ImageView.ScaleType.FIT_CENTER; setOnTouchListener(DragTouchListener()) }, LinearLayout.LayoutParams(dp(34), dp(34)).apply { rightMargin = dp(8) })
+        header.addView(ImageView(this).apply { setImageResource(resources.getIdentifier("ic_kurgan_emblem", "drawable", packageName)); scaleType = ImageView.ScaleType.FIT_CENTER; setOnTouchListener(DragTouchListener()) }, LinearLayout.LayoutParams(dp(34), dp(34)).apply { rightMargin = dp(8) })
         header.addView(label("KURGAN AI  •  RP", 13f, gold).apply { typeface = Typeface.DEFAULT_BOLD; setOnTouchListener(DragTouchListener()) },
             LinearLayout.LayoutParams(0, dp(36), 1f))
         header.addView(Button(this).apply { text = "—"; setOnClickListener { toggleCollapsed() } }, LinearLayout.LayoutParams(dp(42), dp(38)))
