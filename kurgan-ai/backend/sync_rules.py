@@ -36,7 +36,7 @@ def records_from_html(html: str, topic: dict) -> tuple[str, list[dict]]:
         if not chunks:
             chunks = [clean(cooked.get_text(" ", strip=True))]
         for index, chunk in enumerate(chunks, start=1):
-            if len(chunk) < 8:
+            if len(chunk) < 8 or not allowed_rule(chunk):
                 continue
             records.append({
                 "id": f"{topic['id']}-{post_number}-{index}",
