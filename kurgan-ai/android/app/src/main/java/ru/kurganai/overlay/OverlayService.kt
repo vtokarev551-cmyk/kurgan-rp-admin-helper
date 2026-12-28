@@ -35,6 +35,8 @@ class OverlayService : Service() {
     private var collapsed = false
     private val worker = Executors.newSingleThreadExecutor()
     private val gold = Color.rgb(217, 164, 65)
+    private val rulesUrl = "https://raw.githubusercontent.com/vtokarev551-cmyk/kurgan-rp-admin-helper/main/kurgan-ai/backend/data/rules.json"
+    private val stopWords = setOf("что","это","как","для","при","или","если","так","там","тут","дают","будет","можно","нужно","какое","какая","какой","какие","за","по","на","в","и","а","но","не","из","к","с","от")
     private val bg = Color.rgb(21, 24, 30)
     private lateinit var messages: LinearLayout
     private lateinit var resultScroll: ScrollView
@@ -141,76 +143,107 @@ class OverlayService : Service() {
 
     private fun ask(question: String) {
         messages.addView(label("Ты: $question", 13f, gold).apply { setPadding(dp(5), dp(7), dp(5), dp(7)) })
-        val loading = label("Ищу в базе правил…", 12f, Color.LTGRAY).apply { setPadding(dp(5), dp(5), dp(5), dp(8)) }
+        val loading = label("Обновляю индекс и ищу совпадения…", 12f, Color.LTGRAY).apply { setPadding(dp(5), dp(5), dp(5), dp(8)) }
         messages.addView(loading)
         resultScroll.post { resultScroll.fullScroll(View.FOCUS_DOWN) }
-        val api = getSharedPreferences("kurgan-ai", MODE_PRIVATE).getString("api_url", "") ?: ""
         worker.execute {
             try {
-                val conn = (URL(api.trimEnd('/') + "/chat").openConnection() as HttpURLConnection).apply {
-                    requestMethod = "POST"
-                    connectTimeout = 12000
-                    readTimeout = 20000
-                    doOutput = true
-                    setRequestProperty("Content-Type", "application/json; charset=utf-8")
+                val prefs = getSharedPreferences("kurgan-ai", MODE_PRIVATE)
+                var jsonText: String? = null
+                try {
+                    val conn = (URL(rulesUrl).openConnection() as HttpURLConnection).apply {
+                        connectTimeout = 12000
+                        readTimeout = 20000
+                        setRequestProperty("Cache-Control", "no-cache")
+                        setRequestProperty("User-Agent", "KurganAI-Android/0.1")
+                    }
+                    jsonText = conn.inputStream.bufferedReader().use { it.readText() }
+                    conn.disconnect()
+                    if (!jsonText.isNullOrBlank()) prefs.edit().putString("rules_cache", jsonText).apply()
+                } catch (_: Exception) {
+                    jsonText = prefs.getString("rules_cache", null)
                 }
-                conn.outputStream.use { it.write(JSONObject().put("message", question).toString().toByteArray(Charsets.UTF_8)) }
-                val code = conn.responseCode
-                val stream = if (code in 200..299) conn.inputStream else conn.errorStream
-                val raw = stream.bufferedReader().use { it.readText() }
-                conn.disconnect()
-                if (code !in 200..299) throw IllegalStateException("HTTP $code")
-                val result = JSONObject(raw)
+                if (jsonText.isNullOrBlank()) throw IllegalStateException("Не удалось загрузить базу правил. Проверь подключение к интернету.")
+                val index = JSONObject(jsonText!!)
+                val rules = index.optJSONArray("rules") ?: org.json.JSONArray()
+                val queryTerms = tokenize(question)
+                val found = mutableListOf<Pair<Double, JSONObject>>()
+                for (i in 0 until rules.length()) {
+                    val rule = rules.getJSONObject(i)
+                    val title = rule.optString("title", "")
+                    val text = rule.optString("text", "")
+                    val allTerms = tokenize("$title $text")
+                    val overlap = queryTerms.intersect(allTerms)
+                    if (overlap.isEmpty()) continue
+                    val titleHits = queryTerms.intersect(tokenize(title)).size
+                    val score = overlap.size + titleHits * 1.5 + overlap.size.toDouble() / maxOf(1, queryTerms.size)
+                    val item = JSONObject(rule.toString())
+                    val matched = org.json.JSONArray()
+                    overlap.sorted().forEach { matched.put(it) }
+                    item.put("matched_terms", matched)
+                    item.put("relevance", score)
+                    found.add(score to item)
+                }
+                val sorted = found.sortedByDescending { it.first }.take(6)
                 mainThread {
                     messages.removeView(loading)
-                    messages.addView(label(result.optString("answer", "Ответ не получен."), 12f, Color.WHITE).apply {
-                        background = rounded(Color.rgb(32, 37, 46), 11)
-                        setPadding(dp(9), dp(9), dp(9), dp(9))
-                    })
-                    val citations = result.optJSONArray("citations")
-                    if (citations == null || citations.length() == 0) {
-                        messages.addView(label("Подтверждённое сообщение не найдено. Наказание не предполагаю.", 11f, Color.rgb(255, 190, 180)).apply { setPadding(dp(5), dp(7), dp(5), dp(7)) })
-                    } else for (i in 0 until citations.length()) {
-                        val item = citations.getJSONObject(i)
-                        val text = item.optString("text", "Текст сообщения недоступен.")
-                        val matched = item.optJSONArray("matched_terms")
-                        val terms = (0 until (matched?.length() ?: 0)).map { matched!!.optString(it) }
-                        val snippet = SpannableString(text)
-                        terms.forEach { term ->
-                            var from = 0
-                            while (term.isNotBlank() && from < text.length) {
-                                val at = text.indexOf(term, from, ignoreCase = true)
-                                if (at < 0) break
-                                snippet.setSpan(BackgroundColorSpan(0xFF72551F.toInt()), at, at + term.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
-                                snippet.setSpan(ForegroundColorSpan(0xFFFFF0C7.toInt()), at, at + term.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
-                                from = at + term.length
-                            }
-                        }
-                        val resultCard = LinearLayout(this).apply {
-                            orientation = LinearLayout.VERTICAL
-                            background = rounded(Color.rgb(32, 37, 46), 10)
-                            setPadding(dp(9), dp(8), dp(9), dp(8))
-                        }
-                        resultCard.addView(label(item.optString("title", "Пункт правил"), 12f, gold).apply { typeface = Typeface.DEFAULT_BOLD })
-                        resultCard.addView(TextView(this).apply { this.text = snippet; textSize = 12f; setTextColor(Color.WHITE); setPadding(0, dp(6), 0, dp(7)) })
-                        resultCard.addView(Button(this).apply {
-                            text = "Открыть сообщение форума ↗"
-                            setOnClickListener {
-                                val link = item.optString("url", "")
-                                if (link.startsWith("https://forum.kurgan-rp.ru/")) startActivity(Intent(Intent.ACTION_VIEW, android.net.Uri.parse(link)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-                            }
+                    val syncAt = index.optString("synced_at", "")
+                    if (sorted.isEmpty()) {
+                        val msg = if (rules.length() == 0) "Индекс правил пока пустой. Автоматическая загрузка с форума ещё не прошла." else "Подтверждённое совпадение не найдено. Не буду придумывать наказание."
+                        messages.addView(label(msg, 12f, Color.rgb(255, 190, 180)).apply {
+                            background = rounded(Color.rgb(48, 34, 34), 10); setPadding(dp(9), dp(9), dp(9), dp(9))
                         })
-                        messages.addView(resultCard, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(7) })
+                    } else {
+                        messages.addView(label("Найдено совпадений: ${sorted.size}. Сверь условия и контекст в исходной публикации.", 12f, Color.WHITE).apply {
+                            background = rounded(Color.rgb(32, 37, 46), 11); setPadding(dp(9), dp(9), dp(9), dp(9))
+                        })
+                        for ((_, item) in sorted) {
+                            val text = item.optString("text", "Текст сообщения недоступен.")
+                            val matched = item.optJSONArray("matched_terms")
+                            val terms = (0 until (matched?.length() ?: 0)).map { matched!!.optString(it) }
+                            val snippet = SpannableString(text)
+                            terms.forEach { term ->
+                                var from = 0
+                                while (term.isNotBlank() && from < text.length) {
+                                    val at = text.indexOf(term, from, ignoreCase = true)
+                                    if (at < 0) break
+                                    snippet.setSpan(BackgroundColorSpan(0xFF72551F.toInt()), at, at + term.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+                                    snippet.setSpan(ForegroundColorSpan(0xFFFFF0C7.toInt()), at, at + term.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+                                    from = at + term.length
+                                }
+                            }
+                            val resultCard = LinearLayout(this).apply {
+                                orientation = LinearLayout.VERTICAL
+                                background = rounded(Color.rgb(32, 37, 46), 10)
+                                setPadding(dp(9), dp(8), dp(9), dp(8))
+                            }
+                            resultCard.addView(label(item.optString("title", "Пункт правил"), 12f, gold).apply { typeface = Typeface.DEFAULT_BOLD })
+                            resultCard.addView(TextView(this).apply { this.text = snippet; textSize = 12f; setTextColor(Color.WHITE); setPadding(0, dp(6), 0, dp(7)) })
+                            resultCard.addView(Button(this).apply {
+                                text = "Открыть сообщение форума ↗"
+                                setOnClickListener {
+                                    val link = item.optString("url", "")
+                                    if (link.startsWith("https://forum.kurgan-rp.ru/")) startActivity(Intent(Intent.ACTION_VIEW, android.net.Uri.parse(link)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                                }
+                            })
+                            messages.addView(resultCard, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(7) })
+                        }
                     }
+                    if (syncAt.isNotBlank()) messages.addView(label("Индекс: $syncAt", 10f, Color.LTGRAY).apply { setPadding(dp(5), dp(6), dp(5), dp(6)) })
                     resultScroll.post { resultScroll.fullScroll(View.FOCUS_DOWN) }
                 }
             } catch (e: Exception) {
                 mainThread {
                     messages.removeView(loading)
-                    messages.addView(label("Ошибка подключения к серверу: " + (e.message ?: "неизвестная ошибка"), 11f, Color.rgb(255, 180, 170)))
+                    messages.addView(label("Ошибка поиска: " + (e.message ?: "неизвестная ошибка"), 11f, Color.rgb(255, 180, 170)))
                 }
             }
         }
+    }
+
+    private fun tokenize(value: String): Set<String> {
+        val regex = Regex("[a-zA-Zа-яА-ЯёЁ0-9_+-]{2,}")
+        return regex.findAll(value.lowercase().replace('ё', 'е')).map { it.value }.filter { it !in stopWords }.toSet()
     }
 
     private fun mainThread(action: () -> Unit) { android.os.Handler(mainLooper).post(action) }
