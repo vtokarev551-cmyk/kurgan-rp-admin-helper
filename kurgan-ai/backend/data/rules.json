@@ -1,6 +1,6 @@
 {
   "source": "https://forum.kurgan-rp.ru/t/207/1",
-  "synced_at": "2026-12-30T19:42:50.713967+00:00",
+  "synced_at": "2026-12-31T06:47:09.034488+00:00",
   "topics": [
     {
       "id": 207,
@@ -550,7 +550,7 @@
       "topic_id": 208,
       "title": "Правила Основные правила проекта",
       "category": "Общие правила проекта",
-      "text": "Информация",
+      "text": "НОВОГОДНИЙ КОНКУРС ОТ ДЕДА МОРОЗА",
       "post_number": "3",
       "url": "https://forum.kurgan-rp.ru/t/208/3"
     },
@@ -559,7 +559,7 @@
       "topic_id": 208,
       "title": "Правила Основные правила проекта",
       "category": "Общие правила проекта",
-      "text": "КУРГАН – 01 | ЛИДЕРЫ - подача заявления на модерацию/роль раздела.",
+      "text": "Ded_Moroz",
       "post_number": "3",
       "url": "https://forum.kurgan-rp.ru/t/208/3"
     },
@@ -568,7 +568,7 @@
       "topic_id": 208,
       "title": "Правила Основные правила проекта",
       "category": "Общие правила проекта",
-      "text": "Batya_Narchuck",
+      "text": "Флудилка",
       "post_number": "3",
       "url": "https://forum.kurgan-rp.ru/t/208/3"
     },
@@ -577,16 +577,7 @@
       "topic_id": 208,
       "title": "Правила Основные правила проекта",
       "category": "Общие правила проекта",
-      "text": "1 сервер",
-      "post_number": "3",
-      "url": "https://forum.kurgan-rp.ru/t/208/3"
-    },
-    {
-      "id": "208-3-5",
-      "topic_id": 208,
-      "title": "Правила Основные правила проекта",
-      "category": "Общие правила проекта",
-      "text": "Nikolai_Krasin",
+      "text": "Vladimir_Derzhavin",
       "post_number": "3",
       "url": "https://forum.kurgan-rp.ru/t/208/3"
     },
@@ -595,7 +586,7 @@
       "topic_id": 208,
       "title": "Правила Основные правила проекта",
       "category": "Общие правила проекта",
-      "text": "В рассмотрении",
+      "text": "Информация",
       "post_number": "4",
       "url": "https://forum.kurgan-rp.ru/t/208/4"
     },
@@ -604,7 +595,7 @@
       "topic_id": 208,
       "title": "Правила Основные правила проекта",
       "category": "Общие правила проекта",
-      "text": "Заявление на пост лидера фракции \"Правительство г.Курган/Шадринск\"",
+      "text": "КУРГАН – 01 | ЛИДЕРЫ - подача заявления на модерацию/роль раздела.",
       "post_number": "4",
       "url": "https://forum.kurgan-rp.ru/t/208/4"
     },
@@ -613,7 +604,7 @@
       "topic_id": 208,
       "title": "Правила Основные правила проекта",
       "category": "Общие правила проекта",
-      "text": "Ancho_Abramo",
+      "text": "Batya_Narchuck",
       "post_number": "4",
       "url": "https://forum.kurgan-rp.ru/t/208/4"
     },
@@ -622,7 +613,7 @@
       "topic_id": 208,
       "title": "Правила Основные правила проекта",
       "category": "Общие правила проекта",
-      "text": "Заявление на пост лидера",
+      "text": "1 сервер",
       "post_number": "4",
       "url": "https://forum.kurgan-rp.ru/t/208/4"
     },
@@ -631,7 +622,7 @@
       "topic_id": 208,
       "title": "Правила Основные правила проекта",
       "category": "Общие правила проекта",
-      "text": "Nikita_Mopozov",
+      "text": "Vardan_Bazanov",
       "post_number": "4",
       "url": "https://forum.kurgan-rp.ru/t/208/4"
     },
@@ -640,7 +631,7 @@
       "topic_id": 208,
       "title": "Правила Основные правила проекта",
       "category": "Общие правила проекта",
-      "text": "Заявление на пост лидера фракции \"Больница р-н центральный/заозерный/энергетики\"",
+      "text": "В рассмотрении",
       "post_number": "5",
       "url": "https://forum.kurgan-rp.ru/t/208/5"
     },
@@ -649,7 +640,7 @@
       "topic_id": 208,
       "title": "Правила Основные правила проекта",
       "category": "Общие правила проекта",
-      "text": "Ancho_Abramo",
+      "text": "Заявление на пост лидера фракции \"Правительство г.Курган/Шадринск\"",
       "post_number": "5",
       "url": "https://forum.kurgan-rp.ru/t/208/5"
     },
@@ -658,7 +649,7 @@
       "topic_id": 208,
       "title": "Правила Основные правила проекта",
       "category": "Общие правила проекта",
-      "text": "Заявление на пост лидера",
+      "text": "Ancho_Abramo",
       "post_number": "5",
       "url": "https://forum.kurgan-rp.ru/t/208/5"
     },
@@ -667,7 +658,16 @@
       "topic_id": 208,
       "title": "Правила Основные правила проекта",
       "category": "Общие правила проекта",
-      "text": "Georgy_Ermakov",
+      "text": "Заявление на пост лидера",
+      "post_number": "5",
+      "url": "https://forum.kurgan-rp.ru/t/208/5"
+    },
+    {
+      "id": "208-5-5",
+      "topic_id": 208,
+      "title": "Правила Основные правила проекта",
+      "category": "Общие правила проекта",
+      "text": "Nikita_Mopozov",
       "post_number": "5",
       "url": "https://forum.kurgan-rp.ru/t/208/5"
     },
@@ -676,7 +676,7 @@
       "topic_id": 208,
       "title": "Правила Основные правила проекта",
       "category": "Общие правила проекта",
-      "text": "КУРГАН – 01 | Заявление на пост хелпера",
+      "text": "Заявление на пост лидера фракции \"Больница р-н центральный/заозерный/энергетики\"",
       "post_number": "6",
       "url": "https://forum.kurgan-rp.ru/t/208/6"
     },
@@ -685,7 +685,7 @@
       "topic_id": 208,
       "title": "Правила Основные правила проекта",
       "category": "Общие правила проекта",
-      "text": "Batya_Narchuck",
+      "text": "Ancho_Abramo",
       "post_number": "6",
       "url": "https://forum.kurgan-rp.ru/t/208/6"
     },
@@ -694,7 +694,7 @@
       "topic_id": 208,
       "title": "Правила Основные правила проекта",
       "category": "Общие правила проекта",
-      "text": "1 сервер",
+      "text": "Заявление на пост лидера",
       "post_number": "6",
       "url": "https://forum.kurgan-rp.ru/t/208/6"
     },
@@ -703,7 +703,7 @@
       "topic_id": 208,
       "title": "Правила Основные правила проекта",
       "category": "Общие правила проекта",
-      "text": "Batya_Narchuck",
+      "text": "Georgy_Ermakov",
       "post_number": "6",
       "url": "https://forum.kurgan-rp.ru/t/208/6"
     },
@@ -712,7 +712,7 @@
       "topic_id": 208,
       "title": "Правила Основные правила проекта",
       "category": "Общие правила проекта",
-      "text": "Заявление на пост губернатора города Шадринск",
+      "text": "КУРГАН – 01 | Заявление на пост хелпера",
       "post_number": "7",
       "url": "https://forum.kurgan-rp.ru/t/208/7"
     },
@@ -721,7 +721,7 @@
       "topic_id": 208,
       "title": "Правила Основные правила проекта",
       "category": "Общие правила проекта",
-      "text": "Ancho_Abramo",
+      "text": "Batya_Narchuck",
       "post_number": "7",
       "url": "https://forum.kurgan-rp.ru/t/208/7"
     },
@@ -730,7 +730,7 @@
       "topic_id": 208,
       "title": "Правила Основные правила проекта",
       "category": "Общие правила проекта",
-      "text": "Заявление на пост Лидера",
+      "text": "1 сервер",
       "post_number": "7",
       "url": "https://forum.kurgan-rp.ru/t/208/7"
     },
@@ -739,7 +739,7 @@
       "topic_id": 208,
       "title": "Правила Основные правила проекта",
       "category": "Общие правила проекта",
-      "text": "Kurgan_Kurganovich",
+      "text": "Batya_Narchuck",
       "post_number": "7",
       "url": "https://forum.kurgan-rp.ru/t/208/7"
     },
@@ -748,7 +748,7 @@
       "topic_id": 208,
       "title": "Правила Основные правила проекта",
       "category": "Общие правила проекта",
-      "text": "Заявление на пост лидера фракции \"Налоговая служба\"",
+      "text": "Заявление на пост губернатора города Шадринск",
       "post_number": "8",
       "url": "https://forum.kurgan-rp.ru/t/208/8"
     },
@@ -766,7 +766,7 @@
       "topic_id": 208,
       "title": "Правила Основные правила проекта",
       "category": "Общие правила проекта",
-      "text": "Заявление на пост лидера",
+      "text": "Заявление на пост Лидера",
       "post_number": "8",
       "url": "https://forum.kurgan-rp.ru/t/208/8"
     },
@@ -775,7 +775,7 @@
       "topic_id": 208,
       "title": "Правила Основные правила проекта",
       "category": "Общие правила проекта",
-      "text": "Aleksandr_Rigas",
+      "text": "Kurgan_Kurganovich",
       "post_number": "8",
       "url": "https://forum.kurgan-rp.ru/t/208/8"
     },
@@ -784,7 +784,7 @@
       "topic_id": 208,
       "title": "Правила Основные правила проекта",
       "category": "Общие правила проекта",
-      "text": "Информация",
+      "text": "Заявление на пост лидера фракции \"Налоговая служба\"",
       "post_number": "9",
       "url": "https://forum.kurgan-rp.ru/t/208/9"
     },
@@ -793,7 +793,7 @@
       "topic_id": 208,
       "title": "Правила Основные правила проекта",
       "category": "Общие правила проекта",
-      "text": "Правила игровых ников",
+      "text": "Ancho_Abramo",
       "post_number": "9",
       "url": "https://forum.kurgan-rp.ru/t/208/9"
     },
@@ -802,7 +802,7 @@
       "topic_id": 208,
       "title": "Правила Основные правила проекта",
       "category": "Общие правила проекта",
-      "text": "Ancho_Abramo",
+      "text": "Заявление на пост лидера",
       "post_number": "9",
       "url": "https://forum.kurgan-rp.ru/t/208/9"
     },
@@ -811,16 +811,7 @@
       "topic_id": 208,
       "title": "Правила Основные правила проекта",
       "category": "Общие правила проекта",
-      "text": "Готовая информация",
-      "post_number": "9",
-      "url": "https://forum.kurgan-rp.ru/t/208/9"
-    },
-    {
-      "id": "208-9-5",
-      "topic_id": 208,
-      "title": "Правила Основные правила проекта",
-      "category": "Общие правила проекта",
-      "text": "Ancho_Abramo",
+      "text": "Aleksandr_Rigas",
       "post_number": "9",
       "url": "https://forum.kurgan-rp.ru/t/208/9"
     },
@@ -829,7 +820,7 @@
       "topic_id": 208,
       "title": "Правила Основные правила проекта",
       "category": "Общие правила проекта",
-      "text": "НОВОГОДНИЙ КОНКУРС ОТ ДЕДА МОРОЗА",
+      "text": "Информация",
       "post_number": "10",
       "url": "https://forum.kurgan-rp.ru/t/208/10"
     },
@@ -838,7 +829,7 @@
       "topic_id": 208,
       "title": "Правила Основные правила проекта",
       "category": "Общие правила проекта",
-      "text": "Ded_Moroz",
+      "text": "Правила игровых ников",
       "post_number": "10",
       "url": "https://forum.kurgan-rp.ru/t/208/10"
     },
@@ -847,7 +838,7 @@
       "topic_id": 208,
       "title": "Правила Основные правила проекта",
       "category": "Общие правила проекта",
-      "text": "Флудилка",
+      "text": "Ancho_Abramo",
       "post_number": "10",
       "url": "https://forum.kurgan-rp.ru/t/208/10"
     },
@@ -856,7 +847,16 @@
       "topic_id": 208,
       "title": "Правила Основные правила проекта",
       "category": "Общие правила проекта",
-      "text": "Lika_Yasebaeva",
+      "text": "Готовая информация",
+      "post_number": "10",
+      "url": "https://forum.kurgan-rp.ru/t/208/10"
+    },
+    {
+      "id": "208-10-5",
+      "topic_id": 208,
+      "title": "Правила Основные правила проекта",
+      "category": "Общие правила проекта",
+      "text": "Ancho_Abramo",
       "post_number": "10",
       "url": "https://forum.kurgan-rp.ru/t/208/10"
     },
